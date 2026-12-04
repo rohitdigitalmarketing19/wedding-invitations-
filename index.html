@@ -222,6 +222,7 @@ a{color:inherit}
 .evs strong{display:block;font:600 1.28rem/1.2 var(--serif);color:var(--maroon)}
 .evs em{font-weight:500;color:var(--gold-d)}
 .evs small{display:block;margin-top:3px;font:300 .84rem/1.4 var(--sans);color:rgba(59,29,46,.8)}
+.dayv{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(201,139,139,.6);font:300 .84rem/1.4 var(--sans);color:rgba(59,29,46,.8)}
 .pw.wed .pcard{background:linear-gradient(180deg,#7A3556,var(--maroon));border-color:var(--gold-l);color:var(--ivory)}
 .pw.wed .pcard::before{border-color:rgba(240,207,198,.55)}
 .pw.wed .pd{color:var(--gold-l)}.pw.wed .pm{color:var(--gold)}.pw.wed .pwk{color:var(--ivory)}
@@ -425,7 +426,6 @@ form{margin:26px 0 0;text-align:left}
           <a class="cal-link" id="gcal" href="#" target="_blank" rel="noopener">or open in Google Calendar</a>
         </div>
       </div>
-      <p class="pg-res">Residence - DUDU</p>
     </section>
 
     <!-- PAGE 4: PROGRAM -->
@@ -444,7 +444,6 @@ form{margin:26px 0 0;text-align:left}
           <p class="swipe" id="swipeHint">Swipe <span>&rarr;</span></p>
         </div>
       </div>
-      <p class="pg-res">Residence - DUDU</p>
     </section>
 
     <!-- PAGE 5: VENUE -->
@@ -921,9 +920,9 @@ function carousel(track, itemSel, dotsEl, root){
 /* ============ program timeline ============ */
 const PROGRAM = [
   { d:'02', w:'Wednesday', ev:[{ n:'Ganesh Nimantran', s:'(Peela Chawal)', p:'Residence - DUDU', t:'08:15 AM' }] },
-  { d:'06', w:'Sunday',    ev:[{ n:'Engagement Ceremony', s:'(Sagai)', p:'Shri Ram Resort, Maujmabad Road, Dudu', t:'11:15 AM' }, { n:'Dinner', p:'Shri Ram Resort, Maujmabad Road, Dudu', t:'From 05:00 PM' }] },
+  { d:'06', w:'Sunday',    v:'Shri Ram Resort, Maujmabad Road, Dudu', ev:[{ n:'Engagement Ceremony', s:'(Sagai)', t:'11:15 AM' }, { n:'Dinner', t:'From 05:00 PM' }] },
   { d:'07', w:'Monday',    ev:[{ n:'Ganesh Sthapana', p:'Residence - DUDU', t:'11:15 AM' }] },
-  { d:'10', w:'Thursday',  ev:[{ n:'Bhat Ceremony', p:'Residence - DUDU', t:'02:15 PM' }, { n:'Sangeet Ceremony', s:'(Melodies of Love)', p:'Residence - DUDU', t:'08:00 PM' }] },
+  { d:'10', w:'Thursday',  v:'Residence - DUDU', ev:[{ n:'Bhat Ceremony', t:'02:15 PM' }, { n:'Sangeet Ceremony', s:'(Melodies of Love)', t:'08:00 PM' }] },
   { d:'11', w:'Friday', wed:true, ev:[{ n:'Nikasi', p:'Shivaji Nagar, Dudu', t:'02:15 PM' }, { n:'Panigrahan Sanskar', t:'Midnight Onwards' }] }
 ];
 (() => {
@@ -932,7 +931,7 @@ const PROGRAM = [
     <div class="pw${c.wed ? ' wed' : ''}"><article class="pcard">
       <div class="pd">${c.d}</div><div class="pm">Dec 2026</div><div class="pwk">${c.w}</div>
       <ul class="evs">${c.ev.map(e => `<li><span class="et">${e.t}</span>
-        <strong>${e.n}${e.s ? ' <em>' + e.s + '</em>' : ''}</strong>${e.p ? '<small>' + e.p + '</small>' : ''}</li>`).join('')}</ul>
+        <strong>${e.n}${e.s ? ' <em>' + e.s + '</em>' : ''}</strong>${e.p ? '<small>' + e.p + '</small>' : ''}</li>`).join('')}</ul>${c.v ? '<p class="dayv">' + c.v + '</p>' : ''}
     </article></div>`).join('');
   const c = carousel(track, '.pw', $('#pdots'), $('#program'));
   track.addEventListener('scroll', () => { if (track.scrollLeft > 20) $('#swipeHint').style.opacity = '0'; }, { passive: true });
